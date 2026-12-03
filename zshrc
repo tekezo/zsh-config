@@ -248,6 +248,7 @@ export LESS='-i -M -R -X -z-4'
 export BC_ENV_ARGS=-l
 
 path-prepend "$HOME/opt/bin"
+path-prepend "$HOME/.local/bin"
 path-append /usr/sbin /sbin
 export GOPATH="$HOME/opt/go"
 path-prepend "$GOPATH/bin" "$HOME/opt/node/bin"
