@@ -266,11 +266,12 @@ function my-widget-set-window-title() {
 add-zsh-hook chpwd my-widget-set-window-title
 add-zsh-hook precmd my-widget-set-window-title
 
-function my-widget-cdup() { cd ..; zle reset-prompt }
+# Save each directory so Control+O can undo Control+Q, including repeated moves.
+function my-widget-cdup() { pushd .. >/dev/null; zle reset-prompt }
 zle -N my-widget-cdup
 bindkey '^Q' my-widget-cdup
 
-function my-widget-popd() { popd; zle reset-prompt }
+function my-widget-popd() { popd >/dev/null; zle reset-prompt }
 zle -N my-widget-popd
 bindkey '^O' my-widget-popd
 
